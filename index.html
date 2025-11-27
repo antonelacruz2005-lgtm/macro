@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macro Master - Preparación para Exámenes</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para usar la fuente Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #1f2937;
+        }
+        /* Estilos para el scrollbar */
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        /* Estilos de botones para un toque divertido */
+        .btn-primary {
+            @apply px-4 py-2 font-bold text-white transition duration-300 ease-in-out transform bg-indigo-600 rounded-lg shadow-md hover:bg-indigo-700 hover:scale-[1.02] active:scale-[0.98];
+        }
+        .btn-secondary {
+            @apply px-4 py-2 font-bold text-indigo-600 transition duration-300 ease-in-out transform bg-indigo-100 rounded-lg shadow-md hover:bg-indigo-200 hover:scale-[1.02] active:scale-[0.98];
+        }
+        /* Estilo para los inputs de completar espacios */
+        .gap-input {
+            @apply border-b-2 border-indigo-400 p-1 mx-1 font-mono text-indigo-700 w-32 text-center;
+        }
+    </style>
+</head>
+<body class="scroll-smooth">
+
+    <div id="app" class="min-h-screen">
+        <!-- Navegación y Encabezado Principal -->
+        <header class="sticky top-0 z-50 p-4 text-white bg-gray-800 shadow-xl">
+            <div class="container flex items-center justify-between mx-auto">
+                <h1 class="text-2xl font-extrabold tracking-tight">Macro Master 🧠</h1>
+                <nav>
+                    <button onclick="scrollToSection('programa')" class="mx-2 text-sm transition duration-150 hover:text-indigo-400">Programa</button>
+                    <button onclick="scrollToSection('teoria')" class="mx-2 text-sm transition duration-150 hover:text-indigo-400">Teoría</button>
+                    <button onclick="scrollToSection('graficos')" class="mx-2 text-sm transition duration-150 hover:text-indigo-400">Gráficos</button>
+                    <button onclick="scrollToSection('memorias')" class="mx-2 text-sm transition duration-150 hover:text-indigo-400">Memorias</button>
+                    <button onclick="scrollToSection('quiz')" class="mx-2 text-sm transition duration-150 hover:text-indigo-400">Quiz</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Contenedor Principal de la Aplicación -->
+        <main class="container p-4 mx-auto md:p-8">
+            
+            <!-- Introducción al Examen -->
+            <section id="introduccion" class="p-6 mb-8 bg-white rounded-xl shadow-lg">
+                <h2 class="text-3xl font-bold text-indigo-600 mb-4">¡Tu Examen de Macro, Dominado! 🚀</h2>
+                <p class="text-gray-700">He creado esta herramienta interactiva basada en el temario de tu archivo de Macroeconomía. Nos centraremos en la **teoría pura** de forma estructurada, con ayudas visuales y herramientas de memorización. ¡Éxitos!</p>
+            </section>
+            
+            <!-- NUEVA SECCIÓN: Programa de Estudio (Checklist) -->
+            <section id="programa" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">0. Programa de Estudio (Tracker)</h2>
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <p class="mb-4 text-gray-700 font-semibold">Tacha los temas que ya dominas para llevar un control de tu progreso.</p>
+                    <div id="programa-lista" class="space-y-4">
+                        <!-- Lista de temas se inyectará aquí -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Teoría Extensa (Mantenida) -->
+            <section id="teoria" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">1. Repaso Teórico Extenso y Completo</h2>
+                
+                <div id="teoria-content" class="space-y-10">
+                    
+                    <!-- UNIDAD 1: Introducción, Agregados y Medición -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-indigo-700 mb-4">UNIDAD 1: Introducción a la Macroeconomía y Cuentas Nacionales</h3>
+                        
+                        <p class="text-lg font-medium text-gray-800 mb-2">La Macroeconomía estudia el funcionamiento del sistema económico en su conjunto, analizando **agregados económicos** como el Producto Interno Bruto (PIB), el empleo, la inflación y el comercio exterior. Su objetivo es entender su comportamiento, determinantes y la forma en que son afectados por políticas y perturbaciones. Su nacimiento moderno se atribuye a **John Maynard Keynes** (1936), postulando que la Demanda determina la Producción a corto plazo y promoviendo la intervención del Estado.</p>
+                        
+                        <div class="mt-4 p-3 bg-indigo-50 rounded-lg border-l-4 border-indigo-400">
+                            <h4 class="font-bold text-indigo-700 mb-2">Clasificación de Variables, Modelos y Temporalidad</h4>
+                            <p class="text-sm">Las variables se clasifican en: **Endógenas** (determinadas dentro del modelo, ej. Y, i) y **Exógenas** (dadas, ej. Gasto Público). También en **Nominales** (a precios corrientes, incluyen inflación) y **Reales** (a precios constantes, sin efecto inflacionario). Se distinguen entre variables de **Stock** (medidas en un momento, ej. riqueza) y **Flujo** (medidas en un período, ej. ingreso). Los modelos pueden ser **Estáticos** (momento dado, ej. IS-LM) o **Dinámicos** (consideran el paso del tiempo, ej. crecimiento endógeno).</p>
+                            <p class="text-sm mt-2">La temporalidad distingue entre: **Muy Largo Plazo** (crecimiento, oferta vertical), **Mediano Plazo** (transición, OA y DA determinan P y Y), y **Corto Plazo** (precios rígidos, demanda determina Y). Los objetivos principales son: Crecimiento del Producto, Baja Tasa de Desempleo, Estabilidad de Precios, Equilibrio Fiscal/Comercial y Bajos Niveles de Pobreza/Desigualdad.</p>
+                        </div>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">La Producción Agregada y su Medición Detallada</h4>
+                        <p class="text-sm text-gray-700">El PIB es el valor de los bienes y servicios finales producidos dentro de los límites geográficos de una economía. El sistema de Cuentas Nacionales se basa en la identidad: INGRESO = PRODUCCIÓN = GASTO. </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3 text-sm">
+                            <div class="p-3 bg-gray-50 rounded-lg">
+                                <p class="font-semibold text-gray-800">1. Método del Gasto (Bienes Finales)</p>
+                                <p class="font-mono">$PIB = C + I + G + (X - M)$</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg">
+                                <p class="font-semibold text-gray-800">2. Método del Valor Agregado</p>
+                                <p>Suma del valor añadido en cada etapa de producción, evitando la doble contabilización. VA = Valor final - Insumos intermedios.</p>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded-lg">
+                                <p class="font-semibold text-gray-800">3. Método de la Renta (Ingreso)</p>
+                                <p>$PIB = RENTA + INTERESES + SALARIOS + BENEFICIOS$</p>
+                            </div>
+                        </div>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Formas de Evaluación y Fórmulas Clave</h4>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**PIB Nominal (Precios Corrientes):** $\sum P_{t} \cdot Q_{t}$. Incluye la variación de precios.</li>
+                            <li>**PIB Real (Precios Constantes):** $\sum P_{0} \cdot Q_{t}$. Mide el crecimiento real. $TC PIB real = \frac{PIB_{t} - PIB_{t-1}}{PIB_{t-1}} \cdot 100$.</li>
+                            <li>**Valoración:** **Costo de Factores (cf)** (no incluye impuestos indirectos) y **Precios de Mercado (pm)** (incluye impuestos indirectos netos de subsidios). $PIB_{pm} = PIB_{cf} + impuestos$.</li>
+                            <li>**Geográfica:** **Interno (PIB)** (dentro de las fronteras) y **Nacional (PBN)** (por residentes). $PBN = PIB + RNFE$.</li>
+                            <li>**Identidad Macroeconómica Fundamental:** $OA = DA \quad (PIB + IMP = C + I + G + EXP)$.</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Índices de Precios y Pobreza Multidimensional</h4>
+                        <p class="text-sm text-gray-700">El **Deflactor del PIB (IPI)** es el cociente entre PIB Nominal y PIB Real, el índice más completo. El **IPC** (Laspeyres) mide la evolución promedio de la canasta de consumo familiar. Los índices **Complejos Ponderados** (como IPC) usan cantidades como ponderadores, destacando los métodos: **Laspeyres** (usa cantidades del año base, sobreestima la inflación) y **Paasche** (usa cantidades del año actual, subestima la inflación). Los **IPM** (ej. IPIM) permiten anticipar el comportamiento del IPC.</p>
+                        
+                        <div class="mt-4 p-3 bg-gray-100 rounded-lg">
+                            <p class="font-bold text-gray-800">Medición de Pobreza y Enfoques</p>
+                            <p class="text-sm">El enfoque **Unidimensional** (ingreso) usa la **Canasta Básica Total (CBT)** y la **Canasta Básica Alimentaria (CBA)**. $CBT = CBA \cdot (\text{Inversa del Coeficiente de Engel})$.</p>
+                            <p class="text-sm mt-1">El enfoque **Multidimensional** (capacidades de Amartya Sen) evalúa el **NBI (Necesidades Básicas Insatisfechas)** en 5 dimensiones: Vivienda, Condiciones Sanitarias, Hacinamiento (más de 3 personas por cuarto), Asistencia Escolar y Capacidad de Subsistencia.</p>
+                        </div>
+                    </div>
+
+                    <!-- UNIDAD 2: El Corto Plazo (IS-LM) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-indigo-700 mb-4">UNIDAD 2: El Corto Plazo: Mercado de Bienes y Financiero (Modelo IS-LM)</h3>
+                        
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Mercado de Bienes (Curva IS) y Multiplicadores</h4>
+                        <p class="text-sm text-gray-700">La curva IS representa el equilibrio en el mercado de bienes ($Y=DA$). Tiene **pendiente negativa** debido a la relación inversa entre la Inversión ($I$) y la Tasa de Interés ($i$). $I = I_{o} - b \cdot i$.</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Consumo ($C$):** $C = C_{o} + c \cdot Y_{d}$. Donde $c$ es la PMgC. La **Propensión Media a Consumir (PMeC)** es $C/Y_{d}$ (decreciente con $Y_{d}$).</li>
+                            <li>**Multiplicador Keynesiano:** Un aumento en el gasto autónomo ($\Delta A_{o}$) genera un aumento de la renta ($\Delta Y$) mayor que el inicial: $\Delta Y = k \cdot \Delta A_{o}$. El multiplicador básico es $k = \frac{1}{1-c}$.</li>
+                            <li>**Paradoja de la Frugalidad:** Si las familias deciden ahorrar más (aumenta el Ahorro Autónomo), se reduce el Consumo, lo que contrae la Demanda Agregada ($DA$) y la Renta ($Y$). El ahorro total no varía, pero la economía entra en recesión.</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Política Fiscal y Multiplicadores Específicos</h4>
+                        <p class="text-sm text-gray-700">El saldo fiscal es $SCF = T - (G + TR)$. La Política Fiscal Expansiva ($\uparrow G$ o $\downarrow T$) desplaza la IS a la derecha. La **Identidad $I = S + SPF$** establece que la Inversión se financia con el Ahorro Privado ($S$) más el Ahorro Público ($SPF = T - TR - G$).</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Multiplicador del Gasto ($k_{G}$):** $k_{G} = \frac{1}{1-c(1-t)}$.</li>
+                            <li>**Multiplicador de las Transferencias ($k_{TRo}$):** $k_{TRo} = \frac{c}{1-c(1-t)}$. Es menor que $k_{G}$ porque afecta indirectamente a $Y$ vía Consumo.</li>
+                            <li>**Multiplicador de Impuestos Fijos ($k_{To}$):** $k_{To} = \frac{-c}{1-c(1-t)}$. Es negativo.</li>
+                            <li>**Multiplicador de Presupuesto Equilibrado:** Si $\Delta G = \Delta T$, el multiplicador es igual a la unidad (1) si no hay impuestos proporcionales.</li>
+                        </ul>
+                        
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Mercado Financiero (Curva LM) y Oferta de Dinero</h4>
+                        <p class="text-sm text-gray-700">La curva LM muestra el equilibrio en el mercado de dinero ($\frac{M}{P} = L$). Tiene **pendiente positiva** y está controlada por el BCRA.</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Base Monetaria ($BM$):** $BM = E + R$. Dinero de alta potencia (pasivo del BCRA). La creación **Primaria** es responsabilidad del BCRA (compra de bonos, divisas, créditos). La creación **Secundaria** es por los Bancos Comerciales a través de los préstamos, limitada por el encaje bancario ($r$).</li>
+                            <li>**Demanda de Dinero ($L$):** $L = k \cdot Y - h \cdot i$. Los motivos de demanda son: **Transacción** (depende de $Y$), **Precaución** (depende de $Y$) y **Especulación** (depende de $i$, comparando el rendimiento del dinero con el bono).</li>
+                            <li>**Bonos y Tasa de Interés:** $P_{B} = \frac{V_{F}}{(1+i)^{n}}$. Un $\uparrow i$ implica $\downarrow P_{B}$ (relación inversa).</li>
+                            <li>**Trampa de la Liquidez:** Ocurre cuando $i$ es tan baja que $P_{B}$ es muy alto, y los agentes esperan que $i$ solo pueda subir (y $P_{B}$ caer), por lo que acumulan dinero. La LM se vuelve **horizontal** y la Política Monetaria es ineficaz.</li>
+                        </ul>
+                    </div>
+
+                    <!-- UNIDAD 3: El Mediano Plazo (OA-DA) -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-indigo-700 mb-4">UNIDAD 3: El Mediano Plazo: Mercado de Trabajo y Modelo OA-DA</h3>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Mercado de Trabajo y Desempleo</h4>
+                        <p class="text-sm text-gray-700">La **PEA** (Población Económicamente Activa) está compuesta por Ocupados (Propiamente Dichos, Subocupados) y Desocupados. La **Tasa de Desempleo** es $\frac{\text{Desocupados}}{\text{PEA}}$.</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Tasa Natural de Desempleo ($u^{*}$):** Desempleo de equilibrio a largo plazo. Es la suma del desempleo **Friccional** y **Estructural**. Surge de $WS = PS$. $\uparrow \mu$ (margen empresario) o $\uparrow z$ (seguro de desempleo, poder sindical) desplazan las curvas y $\uparrow u^{*}$.</li>
+                            <li>**Tipos de Desempleo:** **Cíclico** (por recesión, la cura es $\uparrow DA$), **Estructural**, **Estacional**, **Friccional**, **Tecnológico** y **Disfrazado** (exceso de empleo, típico del sector público).</li>
+                            <li>**Ley de Okun:** Variac $\Delta TD = -B \cdot (\Delta PIB - g_{Y})$. Mide cuánto crecimiento se necesita para reducir el desempleo. $\Delta TD$ es inversamente proporcional a la variación de $PIB$.</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Modelo Oferta Agregada (OA) - Demanda Agregada (DA)</h4>
+                        <p class="text-sm text-gray-700">El modelo determina el nivel de precios ($P$) y la producción ($Y$).</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Curva DA:** **Pendiente Negativa** ($\uparrow P \Rightarrow \downarrow M/P \Rightarrow \uparrow i \Rightarrow \downarrow I \Rightarrow \downarrow Y$). Se desplaza con Política Fiscal o Monetaria.</li>
+                            <li>**Curva OA:** **Pendiente Positiva** ($P = P^{e} (1 + \mu) F(u, z)$). A corto plazo, el equilibrio con desempleo es posible. A largo plazo, la OA es vertical en $Y_{n}$.</li>
+                            <li>**Ajuste a Largo Plazo:** Si $Y > Y_{n}$, hay presión salarial ($\uparrow W$), $\uparrow P^{e}$, lo que desplaza la OA a la IZQUIERDA hasta que $Y$ vuelve a $Y_{n}$, y $P$ ha subido (ajuste neutral).</li>
+                            <li>**Estanflación:** Resultado de un shock de oferta negativo (OA $\leftarrow$), $\downarrow Y$ y $\uparrow P$.</li>
+                            <li>**Curva de Phillips Reformulada (Expectativas):** $\pi_{t} = \pi_{t}^{e} - \beta(u - u^{*}) + v$. Muestra que el *trade-off* entre $\pi$ y $u$ solo existe a corto plazo, ya que a largo plazo, la inflación esperada se ajusta y $u$ vuelve a $u^{*}$.</li>
+                            <li>**Señoreaje y Curva de Laffer Inflacionaria:** El señoreaje es el impuesto inflacionario. La Curva de Laffer sugiere que existe un punto de tasa de emisión óptima: si la emisión excede este punto, la recaudación real del señoreaje cae debido a la hiperinflación y el colapso de la demanda real de dinero.</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- UNIDAD 4: El Largo Plazo y Economía Abierta -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="2xl font-bold text-indigo-700 mb-4">UNIDAD 4: El Largo Plazo: Consumo, Inversión y Economía Abierta</h3>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Teorías del Consumo e Inversión</h4>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Consumo (Ciclo Vital, Modigliani):** El consumo es estable a lo largo de la vida y depende del **Yd esperado**. Se ahorra durante la vida activa (VA) y se desahorra durante la vejez.</li>
+                            <li>**Consumo (Renta Permanente, Friedman):** El consumo depende de la **renta permanente** (estable a largo plazo), no de los ingresos transitorios.</li>
+                            <li>**Inversión (Neoclásica):** Se basa en el **PMgK** (Producto Marginal del Capital), la inversión es rentable si $PMgK > ca$ (costo del capital). El modelo de **Acelerador Flexible** explica la velocidad de ajuste del $K$ efectivo al $K$ deseado: $I = d(K^{*} - K_{n-1})$.</li>
+                            <li>**Inversión (Keynesiana):** La decisión se basa en la **Eficacia Marginal del Capital (EMgK)** o Tasa Interna de Retorno (TIR) de un proyecto. Se invierte si $EMgK > i$.</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Economía Abierta y Tipos de Cambio</h4>
+                        <p class="text-sm text-gray-700">La **Balanza de Pagos (BP)** incluye la **Cuenta Corriente ($XN = X-M$)** y la **Cuenta Capital y Financiera**.</p>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Tipo de Cambio Nominal (TCN) ($E$):** Precio de la moneda extranjera. **Apreciación/Revaluación** ($\downarrow E$); **Depreciación/Devaluación** ($\uparrow E$).</li>
+                            <li>**Tipo de Cambio Real (TCR) ($\epsilon$):** Mide la competitividad. $\epsilon = \frac{E \cdot P^{*}}{P}$. Una **Depreciación Real** ($\uparrow \epsilon$) mejora la competitividad (bienes nacionales más baratos).</li>
+                            <li>**Condición Marshall-Lerner y Curva J:** Para que $\uparrow E$ mejore $XN$, la suma de las elasticidades de $X$ y $M$ debe ser $> 1$. La **Curva J** muestra que, debido a los retrasos en la respuesta de las cantidades, el déficit puede empeorar inicialmente antes de que $XN$ mejore.</li>
+                        </ul>
+
+                        <h4 class="text-xl font-semibold text-gray-800 mt-6 mb-3">Modelo Mundell-Fleming y Tres Brechas</h4>
+                        <ul class="text-sm italic list-disc list-inside ml-4 space-y-1">
+                            <li>**Mundell-Fleming (TC Fijo y Movilidad Perfecta):** La **Política Monetaria es ineficaz**. La **Política Fiscal es eficaz** (IS $\rightarrow$, $\uparrow i$, entrada de capitales, BC compra divisas, LM $\rightarrow$, $\uparrow Y$).</li>
+                            <li>**Modelo de Tres Brechas:** $XN = S + (T - TR - G) - I$. Un **déficit comercial** ($-XN$) implica que la inversión supera la suma del ahorro privado y el ahorro público, siendo financiada por el resto del mundo.</li>
+                        </ul>
+                    </div>
+
+                    <!-- UNIDAD 6: Historia Macroeconómica -->
+                    <div class="p-6 bg-white rounded-xl shadow-lg">
+                        <h3 class="2xl font-bold text-indigo-700 mb-4">UNIDAD 6: Historia y Escuelas Macroeconómicas</h3>
+
+                        <p class="text-lg font-medium text-gray-800 mb-2">El análisis macroeconómico se ha desarrollado a través de debates sobre la flexibilidad de precios y el rol del Estado.</p>
+
+                        <div class="mt-4 p-3 bg-gray-100 rounded-lg">
+                            <p class="font-bold text-gray-800">Keynes y la Gran Depresión (1930s)</p>
+                            <p class="text-sm">Crítica a los neoclásicos: Los salarios y precios son **rígidos**, la economía opera en **equilibrios con desempleo involuntario** y el dinero **no es neutral**. La causa de la crisis fue la **demanda efectiva insuficiente**. Solución: **política fiscal anticíclica** ($\uparrow G$).</p>
+                        </div>
+                        
+                        <div class="mt-4 p-3 bg-gray-100 rounded-lg">
+                            <p class="font-bold text-gray-800">Síntesis Neoclásica, Monetaristas y Estanflación (1950s - 1970s)</p>
+                            <p class="text-sm">La **Síntesis Neoclásica** desarrolla el modelo **IS-LM** para corto plazo y las teorías de consumo/inversión. Los **Monetaristas** (M. Friedman) defienden reglas monetarias y la neutralidad del dinero a largo plazo, enfocándose en la política monetaria. La **Estanflación** de los 70 (inflación y recesión) desestabilizó la Curva de Phillips inicial y dio origen a la Curva de Phillips ampliada con expectativas.</p>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-gray-100 rounded-lg">
+                            <p class="font-bold text-gray-800">Nueva Economía Clásica (NEC) y Nueva Economía Keynesiana (NEK)</p>
+                            <p class="text-sm">La NEC (Años 80) enfatiza las **expectativas racionales** y la ineficacia de políticas anticipadas (Crítica de Lucas). Los modelos del **Ciclo Económico Real (RBC)** atribuyen las fluctuaciones a shocks reales.</p>
+                            <p class="text-sm mt-1">La NEK (Años 80 en adelante) busca dotar de **microfundamentos** a las rigideces para justificar la intervención. Aportes clave: **Salarios de Eficiencia** (para motivar la productividad) y **Costos de Menú** (costos de cambiar precios que generan inercia).</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <!-- Sección de Gráficos Interactivos (Canvas) (Mantenida) -->
+            <section id="graficos" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">2. Gráficos Interactivos: IS-LM y OA-DA</h2>
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <p class="mb-4 text-gray-700">Simula los efectos de las políticas para visualizar los desplazamientos de las curvas y los nuevos equilibrios. ¡La mejor manera de entender la dinámica!</p>
+                    
+                    <div class="flex flex-col mb-4 space-y-4 md:flex-row md:space-x-4 md:space-y-0">
+                        <select id="modelo-select" class="w-full p-2 bg-gray-100 border rounded-lg md:w-1/3">
+                            <option value="IS-LM">Modelo IS-LM (Corto Plazo)</option>
+                            <option value="OA-DA">Modelo OA-DA (Mediano Plazo)</option>
+                        </select>
+                        <select id="politica-select" class="w-full p-2 bg-gray-100 border rounded-lg md:w-1/3">
+                            <!-- Opciones se llenarán con JavaScript -->
+                        </select>
+                        <button id="aplicar-politica" class="w-full btn-primary md:w-1/3">Aplicar Política</button>
+                    </div>
+
+                    <canvas id="macroCanvas" class="w-full border border-gray-300 rounded-lg shadow-inner bg-white"></canvas>
+                    <div id="resultado-texto" class="mt-4 p-3 bg-indigo-50 rounded-lg text-sm text-indigo-700 font-medium">
+                        Elige un modelo y una política para ver los efectos en la Tasa de Interés (i) y la Producción (Y).
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Flashcards (Tarjetas de Memoria) (Mantenida) -->
+            <section id="flashcards" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">3. Flashcards: Términos Clave</h2>
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3" id="flashcard-container">
+                    <!-- Tarjetas se renderizarán aquí -->
+                </div>
+                <div class="flex justify-center mt-6">
+                    <button onclick="shuffleFlashcards()" class="btn-secondary">Barajar Tarjetas 🔀</button>
+                </div>
+            </section>
+            
+            <!-- NUEVA SECCIÓN: Prueba de Memorias (Gap-Filling) -->
+            <section id="memorias" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">4. Prueba de Memorias: Completa los Espacios</h2>
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <div id="gap-questions" class="space-y-6">
+                        <!-- Preguntas de completar se inyectarán aquí -->
+                    </div>
+                    <div class="flex justify-center mt-6">
+                        <button id="check-gaps" class="btn-primary bg-yellow-600 hover:bg-yellow-700">Corregir Memorias 🧠</button>
+                    </div>
+                    <div id="gap-result" class="mt-6 p-4 text-lg font-bold bg-gray-100 rounded-lg hidden"></div>
+                </div>
+            </section>
+
+
+            <!-- Sección de Quiz (Opción Múltiple) (Mantenida) -->
+            <section id="quiz" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-2 pb-2 border-indigo-400">5. Quiz de Opción Múltiple (¡A Practicar!)</h2>
+                <div class="p-6 bg-white rounded-xl shadow-lg" id="quiz-container">
+                    
+                    <div id="quiz-questions">
+                        <!-- Preguntas se inyectarán aquí -->
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <button id="previous-question" class="btn-secondary" style="display: none;">← Anterior</button>
+                        <button id="next-question" class="btn-primary">Siguiente →</button>
+                        <button id="submit-quiz" class="btn-primary bg-green-600 hover:bg-green-700" style="display: none;">Corregir Quiz ✅</button>
+                    </div>
+
+                    <div id="quiz-result" class="mt-6 p-4 text-lg font-bold bg-gray-100 rounded-lg" style="display: none;"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="p-4 mt-8 text-center text-gray-500 bg-gray-100 text-sm">
+            Hecho con la teoría de tu archivo de Macroeconomía. ¡A por el 10!
+        </footer>
+    </div>
+
+    <!-- Script principal de JavaScript -->
+    <script>
+        // ====================================================================
+        // 1. CONFIGURACIÓN DE DATOS
+        // ====================================================================
+
+        // Contenido del Programa de Estudio para el Checklist
+        const programaEstudio = [
+            { unit: "Unidad 1", theme: "Introducción a la macroeconomía: Concepto, agregados, modelos, variables, problemas." },
+            { unit: "Unidad 1", theme: "La producción agregada: Cuentas Nacionales, modelo de ingreso, métodos de medición del Producto." },
+            { unit: "Unidad 1", theme: "Índices de precios: IPC, IPM, deflactor. Medición de pobreza (unidimensional y multidimensional)." },
+            { unit: "Unidad 2", theme: "Mercado de bienes: Demanda, Consumo, Inversión, Gasto Público. Equilibrio y el Multiplicador." },
+            { unit: "Unidad 2", theme: "Política Fiscal: Presupuesto del Estado, Estabilizadores automáticos, Retrasos y expectativas." },
+            { unit: "Unidad 2", theme: "Mercado financiero: Dinero (origen, tipos, funciones). Oferta monetaria y el Banco Central." },
+            { unit: "Unidad 2", theme: "Demanda de dinero: Enfoques Clásicos, Keynesianos y Post Keynesianos. Teoría Cuantitativa." },
+            { unit: "Unidad 2", theme: "Modelo IS-LM: Deducción, análisis conjunto, Política Fiscal y Efecto Expulsión, Política Monetaria." },
+            { unit: "Unidad 3", theme: "Mercado de trabajo: Población, empleo, desempleo (tipos, medición). Determinación de salarios y precios." },
+            { unit: "Unidad 3", theme: "Tasa natural de desempleo. Modelo OA-DA: Equilibrio a corto y mediano plazo. Efectos de políticas y shocks." },
+            { unit: "Unidad 3", theme: "Curva de Phillips (diferentes versiones). Inflación y actividad económica. Ley de Okun. Desinflación. Señoreaje." },
+            { unit: "Unidad 4", theme: "Expectativas: Consumo (Ciclo Vital y Renta Permanente) e Inversión (Neoclásica y Keynesiana)." },
+            { unit: "Unidad 4", theme: "Economía abierta: Balanza Comercial y Balanza de Pagos. Tipos de cambio (nominal y real)." },
+            { unit: "Unidad 4", theme: "Modelo Mundell-Fleming. Condición Marshall-Lerner. Curva J. Modelo de 3 brechas." },
+            { unit: "Unidad 6", theme: "Historia Macroeconómica: Keynes y la Gran Depresión. Síntesis Neoclásica. Monetaristas. Nueva Economía Clásica y Keynesiana." },
+        ];
+
+        // Contenido para las Flashcards (Mantenido)
+        const flashcardsData = [
+            { front: "Macroeconomía moderna nace con...", back: "John Maynard Keynes y la Gran Depresión (1936)." },
+            { front: "Variable Nominal vs. Real", back: "Nominal (en P corrientes), Real (en P constantes, elimina inflación)." },
+            { front: "Identidad Macroeconómica Básica", back: "$Y = C + I + G + (X - M)$" },
+            { front: "Función de Consumo", back: "$C = C_{o} + c \\cdot Y_{d}$. Donde $c$ es la $PMgC$." },
+            { front: "Efecto de la $\\uparrow$ en el gasto público ($G$) sobre la IS", back: "Desplazamiento de la curva IS hacia la DERECHA." },
+            { front: "Trampa de la Liquidez", back: "Tasa de interés cercana a cero. La LM es HORIZONTAL. La política monetaria es ineficaz." },
+            { front: "Pendiente de la LM", back: "POSITIVA. Un aumento de $Y$ incrementa la demanda de dinero, forzando la subida de $i$." },
+            { front: "Tasa Natural de Desempleo ($u^{*}$)", back: "Tasa de desempleo de equilibrio a largo plazo. Surge de $WS = PS$." },
+            { front: "Ley de Okun", back: "Relación inversa entre la tasa de desempleo y la tasa de crecimiento del PIB." },
+            { front: "Estanflación", back: "Recesión + Inflación. Causada por un shock de Oferta Negativo (ej. $\\uparrow$ precio del petróleo)." },
+            { front: "Modelo Mundell-Fleming con TC Fijo", back: "La Política MONETARIA es INEFICAZ, la FISCAL es EFICAZ." },
+            { front: "Condición Marshall-Lerner", back: "Una Depreciación ( $\\uparrow E$ ) mejora $XN$ solo si la suma de elasticidades de $X$ y $M$ es $> 1$." },
+            { front: "Teoría de la Renta Permanente", back: "El Consumo depende de la Renta considerada 'permanente' a largo plazo, no de la transitoria." },
+            { front: "Multiplicador del Gasto (Con Impuestos)", back: "$k_{G} = \\frac{1}{1-c(1-t)}$" },
+        ];
+
+        // Preguntas para el Quiz (Mantenido)
+        const quizQuestions = [
+            {
+                question: "¿Cuál de estas políticas tiene el efecto más amortiguado sobre la Producción (Y) debido a un estabilizador automático?",
+                options: [
+                    "Política Monetaria Expansiva ( $\\uparrow M/P$ )",
+                    "Aumento del Gasto Público ($ \\uparrow G $)",
+                    "Reducción de Impuestos Proporcionales ( $\\downarrow t $)",
+                    "Aumento de Impuestos Proporcionales ( $\\uparrow t $)"
+                ],
+                answer: "Aumento del Gasto Público ($ \\uparrow G $)", // t actúa para reducir el multiplicador.
+                explanation: "El impuesto proporcional ($t$) actúa como un estabilizador automático, reduciendo el valor del multiplicador $k_G$. Un aumento de $G$ es menos efectivo si $t$ es alto."
+            },
+            {
+                question: "En el Modelo IS-LM, si el Banco Central aplica una Política Monetaria Contractiva ( $\\downarrow M/P$ ):",
+                options: [
+                    "La curva IS se desplaza a la izquierda.",
+                    "La curva LM se desplaza hacia la DERECHA y la $i$ cae.",
+                    "La curva LM se desplaza hacia la IZQUIERDA y la $i$ sube.",
+                    "No hay efecto en la $i$, solo en $Y$."
+                ],
+                answer: "La curva LM se desplaza hacia la IZQUIERDA y la $i$ sube.",
+                explanation: "Una $\\downarrow M/P$ (LM a la izquierda) crea un exceso de demanda de dinero. Para restablecer el equilibrio, los agentes venden bonos, su precio cae y la tasa de interés ($i$) sube."
+            },
+            {
+                question: "¿Qué fenómeno se describe cuando el aumento del Gasto Público ($G$) desplaza a la Inversión ($I$) privada al aumentar la Tasa de Interés ($i$)?",
+                options: [
+                    "Paradoja de la Frugalidad",
+                    "Efecto Marshall-Lerner",
+                    "Estabilizador Automático",
+                    "Efecto Expulsión (Crowding Out)"
+                ],
+                answer: "Efecto Expulsión (Crowding Out)",
+                explanation: "El $\\uparrow G$ sube $Y$ (IS a la derecha). Esto sube la demanda de dinero, subiendo $i$ (movimiento sobre LM), lo que hace caer $I$ privada, expulsándola parcialmente."
+            },
+            {
+                question: "Según el Modelo OA-DA, ¿qué provoca una Recesión + Inflación (Estanflación) a corto plazo?",
+                options: [
+                    "Un shock de Demanda Negativo (DA a la izquierda).",
+                    "Una $\\downarrow M/P$ (DA a la izquierda).",
+                    "Un shock de Oferta Negativo (OA a la izquierda).",
+                    "Un aumento de la $PMgC$."
+                ],
+                answer: "Un shock de Oferta Negativo (OA a la izquierda).",
+                explanation: "Un shock de oferta negativo (ej. $\\uparrow$ precio del petróleo) $\\uparrow$ costos, lo que desplaza la OA a la izquierda. Esto resulta en menor $Y$ (Recesión) y mayor $P$ (Inflación)."
+            }
+        ];
+        
+        // Preguntas de Completa Espacios (Gap-Filling) - NUEVO
+        const gapQuestions = [
+            { 
+                text: "La Macroeconomía moderna surge con la obra de John Maynard Keynes, a raíz de la ______.", 
+                answer: "GRAN DEPRESIÓN" 
+            },
+            { 
+                text: "El multiplicador del gasto ($k_{G}$) es inversamente proporcional a la ______ Marginal a Ahorrar.", 
+                answer: "PROPENSIÓN" 
+            },
+            { 
+                text: "En el tramo de Trampa de la Liquidez, la curva LM es ______ y la política monetaria es ineficaz.", 
+                answer: "HORIZONTAL" 
+            },
+            { 
+                text: "La Curva de Phillips describe la relación inversa a corto plazo entre la inflación ($\\pi$) y el ______ ($u$).", 
+                answer: "DESEMPLEO" 
+            },
+            { 
+                text: "Según el Modelo Mundell-Fleming con Tipo de Cambio Fijo y movilidad de capitales, la Política ______ es Ineficaz.", 
+                answer: "MONETARIA" 
+            },
+            { 
+                text: "El fenómeno de Recesión + Inflación se conoce como ______ y es causado por shocks de Oferta Negativos.", 
+                answer: "ESTANFLACIÓN" 
+            }
+        ];
+
+
+        // Opciones para el gráfico interactivo (Mantenido)
+        const graphOptions = {
+            'IS-LM': [
+                { value: 'fiscal-expansiva', text: 'Política Fiscal Expansiva ($\\uparrow G$)' },
+                { value: 'fiscal-contractiva', text: 'Política Fiscal Contractiva ($\\uparrow T$)' },
+                { value: 'monetaria-expansiva', text: 'Política Monetaria Expansiva ($\\uparrow M/P$)' },
+                { value: 'monetaria-contractiva', text: 'Política Monetaria Contractiva ($\\downarrow M/P$)' }
+            ],
+            'OA-DA': [
+                { value: 'demanda-expansiva', text: 'Política de Demanda Expansiva (DA $\\rightarrow$)' },
+                { value: 'demanda-contractiva', text: 'Política de Demanda Contractiva (DA $\\leftarrow$)' },
+                { value: 'oferta-negativa', text: 'Shock de Oferta Negativo (Estanflación)' },
+                { value: 'oferta-positiva', text: 'Shock de Oferta Positivo' }
+            ]
+        };
+
+        // ====================================================================
+        // 2. LÓGICA DE LA APLICACIÓN
+        // ====================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPrograma(); // NUEVO: Inicializar Programa de Estudio
+            renderFlashcards();
+            renderGapQuestions(); // NUEVO: Inicializar Prueba de Memorias
+            renderQuiz();
+            setupGraphControls();
+            
+            // Inicializar el gráfico con el modelo por defecto
+            drawGraph('IS-LM', null);
+        });
+
+        // ------------------
+        // Navegación
+        // ------------------
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ------------------
+        // Programa de Estudio (Checklist) - NUEVO
+        // ------------------
+        function renderPrograma() {
+            const container = document.getElementById('programa-lista');
+            container.innerHTML = '';
+            
+            let currentUnit = null;
+            programaEstudio.forEach((item, index) => {
+                // Agregar título de unidad si es diferente
+                if (item.unit !== currentUnit) {
+                    const unitHeader = document.createElement('h3');
+                    unitHeader.className = 'text-xl font-bold text-indigo-600 border-b pb-1 mt-4';
+                    unitHeader.textContent = item.unit;
+                    container.appendChild(unitHeader);
+                    currentUnit = item.unit;
+                }
+
+                const temaItem = document.createElement('div');
+                temaItem.className = 'flex items-start p-2 rounded-lg hover:bg-gray-50';
+                temaItem.innerHTML = `
+                    <input type="checkbox" id="tema-${index}" class="mt-1 mr-3 h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500" 
+                           onclick="toggleTachado(this, 'tema-label-${index}')">
+                    <label id="tema-label-${index}" for="tema-${index}" class="text-gray-700 cursor-pointer text-base">
+                        ${item.theme}
+                    </label>
+                `;
+                container.appendChild(temaItem);
+            });
+        }
+        
+        function toggleTachado(checkbox, labelId) {
+            const label = document.getElementById(labelId);
+            if (checkbox.checked) {
+                label.classList.add('line-through', 'text-gray-400');
+            } else {
+                label.classList.remove('line-through', 'text-gray-400');
+            }
+        }
+
+        // ------------------
+        // Flashcards (Mantenido)
+        // ------------------
+        function createFlashcard(cardData) {
+            const card = document.createElement('div');
+            card.className = 'flashcard p-6 bg-white rounded-xl shadow-lg cursor-pointer transition duration-300 transform hover:shadow-xl';
+            card.innerHTML = `
+                <div class="front text-center">
+                    <p class="text-xl font-bold text-gray-800 mb-2">Término:</p>
+                    <p class="text-indigo-600 font-semibold">${cardData.front}</p>
+                </div>
+                <div class="back text-center hidden">
+                    <p class="text-xl font-bold text-gray-800 mb-2">Respuesta:</p>
+                    <p class="text-gray-700">${cardData.back}</p>
+                </div>
+            `;
+            card.onclick = () => {
+                card.querySelector('.front').classList.toggle('hidden');
+                card.querySelector('.back').classList.toggle('hidden');
+                card.classList.toggle('bg-indigo-50');
+            };
+            return card;
+        }
+
+        function renderFlashcards() {
+            const container = document.getElementById('flashcard-container');
+            container.innerHTML = '';
+            // Barajar para que el orden cambie al cargar
+            const shuffledCards = [...flashcardsData].sort(() => Math.random() - 0.5);
+            shuffledCards.forEach(cardData => {
+                container.appendChild(createFlashcard(cardData));
+            });
+        }
+
+        function shuffleFlashcards() {
+            renderFlashcards();
+            // Usamos un alert temporal simple ya que confirm/alert están prohibidos, pero en un contexto de UI se usaría un modal custom.
+            // Para el propósito de esta simulación de entorno de trabajo, mantendré una indicación en el chat.
+            document.getElementById('flashcards').scrollIntoView({ behavior: 'smooth' });
+            // console.log('¡Tarjetas barajadas! Puedes hacer clic en ellas para ver la respuesta.');
+        }
+
+        // ------------------
+        // Prueba de Memorias (Gap-Filling) - NUEVO
+        // ------------------
+        function renderGapQuestions() {
+            const container = document.getElementById('gap-questions');
+            container.innerHTML = '';
+
+            gapQuestions.forEach((q, index) => {
+                const parts = q.text.split('______');
+                const questionElement = document.createElement('p');
+                questionElement.className = 'text-lg text-gray-800';
+                
+                // Construir la pregunta con el input
+                let html = parts[0];
+                html += `<input type="text" id="gap-${index}" data-answer="${q.answer.toLowerCase()}" class="gap-input" placeholder="Completa el concepto">`;
+                html += parts[1] || '';
+
+                questionElement.innerHTML = html;
+                container.appendChild(questionElement);
+            });
+        }
+
+        document.getElementById('check-gaps').onclick = () => {
+            let correctCount = 0;
+            let totalQuestions = gapQuestions.length;
+            const resultDiv = document.getElementById('gap-result');
+            let resultHtml = '<p class="text-xl mb-3">Resultados de la Prueba:</p>';
+
+            gapQuestions.forEach((q, index) => {
+                const input = document.getElementById(`gap-${index}`);
+                const userAnswer = input.value.trim().toLowerCase().replace(/[áéíóúüñ]/g, (match) => {
+                    const map = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ü': 'u', 'ñ': 'n' };
+                    return map[match] || match;
+                });
+                const correctAnswer = q.answer.toLowerCase();
+
+                const isCorrect = userAnswer === correctAnswer;
+
+                if (isCorrect) {
+                    correctCount++;
+                    input.classList.remove('border-red-500');
+                    input.classList.add('border-green-500');
+                } else {
+                    input.classList.remove('border-green-500');
+                    input.classList.add('border-red-500');
+                }
+
+                resultHtml += `<p class="text-sm ${isCorrect ? 'text-green-700' : 'text-red-700'}">
+                    ${index + 1}. ${isCorrect ? '¡Correcto!' : 'Incorrecto.'} Respuesta esperada: <span class="font-mono text-gray-800">${q.answer}</span>
+                </p>`;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            resultDiv.innerHTML = `<p class="font-extrabold mb-3">Puntuación: ${correctCount}/${totalQuestions} (${percentage.toFixed(0)}%)</p>` + resultHtml;
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+
+        // ------------------
+        // Quiz (Mantenido)
+        // ------------------
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = `question-block p-4 border-b ${index === currentQuestionIndex ? '' : 'hidden'}`;
+                questionElement.setAttribute('data-index', index);
+                
+                let optionsHtml = q.options.map(option => `
+                    <label class="block mt-2 p-2 bg-gray-50 hover:bg-indigo-100 rounded-lg cursor-pointer">
+                        <input type="radio" name="question-${index}" value="${option}" class="mr-2" 
+                               onchange="saveAnswer(${index}, this.value)"
+                               ${userAnswers[index] === option ? 'checked' : ''}>
+                        ${option}
+                    </label>
+                `).join('');
+
+                questionElement.innerHTML = `
+                    <p class="text-lg font-semibold mb-3 text-gray-800">Pregunta ${index + 1}/${quizQuestions.length}: ${q.question}</p>
+                    <div class="options-container text-sm">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(questionElement);
+            });
+            updateQuizNavigation();
+        }
+
+        function saveAnswer(index, answer) {
+            userAnswers[index] = answer;
+        }
+
+        function updateQuizNavigation() {
+            const prevButton = document.getElementById('previous-question');
+            const nextButton = document.getElementById('next-question');
+            const submitButton = document.getElementById('submit-quiz');
+            const questionBlocks = document.querySelectorAll('.question-block');
+            
+            questionBlocks.forEach((block, index) => {
+                block.classList.add('hidden');
+                if (index === currentQuestionIndex) {
+                    block.classList.remove('hidden');
+                }
+            });
+
+            prevButton.style.display = currentQuestionIndex > 0 ? 'inline-block' : 'none';
+            nextButton.style.display = currentQuestionIndex < quizQuestions.length - 1 ? 'inline-block' : 'none';
+            submitButton.style.display = currentQuestionIndex === quizQuestions.length - 1 ? 'inline-block' : 'none';
+        }
+
+        document.getElementById('next-question').onclick = () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuiz(); // Redibuja para actualizar checked status y visibilidad
+            }
+        };
+
+        document.getElementById('previous-question').onclick = () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuiz(); // Redibuja para actualizar checked status y visibilidad
+            }
+        };
+
+        document.getElementById('submit-quiz').onclick = () => {
+            let correctCount = 0;
+            let totalQuestions = quizQuestions.length;
+            let resultText = '';
+
+            quizQuestions.forEach((q, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === q.answer;
+                
+                if (isCorrect) {
+                    correctCount++;
+                }
+
+                // Generar feedback detallado
+                resultText += `<div class="p-3 my-2 rounded-lg ${isCorrect ? 'bg-green-100 border-green-400' : 'bg-red-100 border-red-400'} border">
+                    <p class="font-bold text-sm">${index + 1}. ${q.question}</p>
+                    <p class="text-xs ${isCorrect ? 'text-green-700' : 'text-red-700'}">Tu respuesta: ${userAnswer || 'No contestada'}</p>
+                    <p class="text-xs text-gray-800">Respuesta Correcta: ${q.answer}</p>
+                    <p class="text-xs italic text-gray-600">Explicación: ${q.explanation}</p>
+                </div>`;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            const finalMessage = `<p class="text-xl font-extrabold mb-3">Resultado Final: ${correctCount}/${totalQuestions} (${percentage.toFixed(0)}%)</p>`;
+            
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.innerHTML = finalMessage + resultText;
+            resultDiv.style.display = 'block';
+            
+            // Opcional: Deshabilitar botones de navegación al terminar
+            document.getElementById('previous-question').style.display = 'none';
+            document.getElementById('next-question').style.display = 'none';
+            document.getElementById('submit-quiz').style.display = 'none';
+            
+            // Llevar al usuario al resultado
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+
+        // ------------------
+        // Gráficos Interactivos (Mantenido)
+        // ------------------
+        const canvas = document.getElementById('macroCanvas');
+        const ctx = canvas.getContext('2d');
+        let currentModel = 'IS-LM';
+        let currentPolicy = null;
+
+        // Dimensiones del canvas
+        const CANVAS_W = 600; // Renombrado de W a CANVAS_W para evitar conflicto
+        const CANVAS_H = 400; // Renombrado de H a CANVAS_H para evitar conflicto
+        canvas.width = CANVAS_W;
+        canvas.height = CANVAS_H;
+        const padding = 50;
+        const chartArea = { x: padding, y: padding, w: CANVAS_W - 2 * padding, h: CANVAS_H - 2 * padding };
+
+        // Parámetros iniciales del modelo
+        const initialParams = {
+            'IS-LM': { Y0: 300, i0: 200, slopeIS: 0.8, slopeLM: 0.8, interceptIS: CANVAS_H - padding - 50, interceptLM: padding + 50 },
+            'OA-DA': { Y0: 300, P0: 200, slopeDA: 0.8, slopeOA: 0.2, interceptDA: CANVAS_H - padding - 50, interceptOA: CANVAS_H - padding - 150 }
+        };
+
+        // Función de dibujo principal
+        function drawGraph(model, policy) {
+            ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+            
+            // Configurar ejes
+            ctx.strokeStyle = '#374151'; // Gris oscuro
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(chartArea.x, chartArea.y);
+            ctx.lineTo(chartArea.x, CANVAS_H - padding);
+            ctx.lineTo(CANVAS_W - padding, CANVAS_H - padding);
+            ctx.stroke();
+
+            // Etiquetas de ejes
+            ctx.fillStyle = '#374151';
+            ctx.font = '14px Inter';
+            if (model === 'IS-LM') {
+                ctx.fillText('i (Tasa de Interés)', 10, chartArea.y + 10);
+                ctx.fillText('Y (Producción)', CANVAS_W - padding + 5, CANVAS_H - padding - 5);
+            } else {
+                ctx.fillText('P (Nivel de Precios)', 10, chartArea.y + 10);
+                ctx.fillText('Y (Producción)', CANVAS_W - padding + 5, CANVAS_H - padding - 5);
+            }
+
+            // Normalización para simulación
+            const normalizeY = (val) => chartArea.x + (val / CANVAS_W) * chartArea.w;
+            const normalizeX = (val) => CANVAS_H - padding - (val / CANVAS_H) * chartArea.h;
+
+            const params = { ...initialParams[model] };
+
+            // ----------------------------------------------------
+            // Lógica de Movimiento de Curvas (Simulación)
+            // ----------------------------------------------------
+            let newParams = { ...params };
+            let resultText = 'Elige una política para simular su efecto.';
+
+            if (model === 'IS-LM') {
+                // Parámetros para IS y LM
+                const isSlope = 0.5; // Pendiente de IS (negativa)
+                const lmSlope = 0.5; // Pendiente de LM (positiva)
+                let isIntercept = CANVAS_W - 150; // Intercepto inicial de IS (eje Y)
+                let lmIntercept = 50; // Intercepto inicial de LM (eje Y)
+
+                // Simular el efecto de la política
+                if (policy === 'fiscal-expansiva') {
+                    newParams.isIntercept = isIntercept + 50; // IS se desplaza a la derecha
+                    resultText = 'Política Fiscal Expansiva ($\\uparrow G$): **IS a la derecha**. $\\uparrow Y$, $\\uparrow i$. Se produce el **Efecto Expulsión** parcial de la Inversión.';
+                } else if (policy === 'fiscal-contractiva') {
+                    newParams.isIntercept = isIntercept - 50; // IS se desplaza a la izquierda
+                    resultText = 'Política Fiscal Contractiva ($\\uparrow T$): **IS a la izquierda**. $\\downarrow Y$, $\\downarrow i$.';
+                } else if (policy === 'monetaria-expansiva') {
+                    newParams.lmIntercept = lmIntercept - 50; // LM se desplaza a la derecha/abajo
+                    resultText = 'Política Monetaria Expansiva ($\\uparrow M/P$): **LM a la derecha**. $\\uparrow Y$, $\\downarrow i$. **No hay Efecto Expulsión**.';
+                } else if (policy === 'monetaria-contractiva') {
+                    newParams.lmIntercept = lmIntercept + 50; // LM se desplaza a la izquierda/arriba
+                    resultText = 'Política Monetaria Contractiva ($\\downarrow M/P$): **LM a la izquierda**. $\\downarrow Y$, $\\uparrow i$.';
+                }
+
+                // Ecuaciones de las líneas (Y en función de i)
+                const IS = (i, intercept) => intercept - i;
+                const LM = (i, intercept) => i + intercept;
+
+                // Encontrar el equilibrio (IS = LM)
+                const findIntersection = (isI, lmI) => {
+                    // isI - i = i + lmI => isI - lmI = 2i => i = (isI - lmI) / 2
+                    const i_eq = (isI - lmI) / 2;
+                    const y_eq = IS(i_eq, isI);
+                    return { i: i_eq, Y: y_eq };
+                };
+
+                // Equilibrio inicial
+                const eq0 = findIntersection(isIntercept, lmIntercept);
+
+                // Dibujar curvas iniciales (en gris)
+                drawCurve(IS, isIntercept, isSlope, '#b3b3b3', 'IS', eq0.i);
+                drawCurve(LM, lmIntercept, lmSlope, '#b3b3b3', 'LM', eq0.i, true);
+                drawEquilibrio(eq0.Y, eq0.i, '#b3b3b3', 'E0', normalizeX, normalizeY); // Llamada corregida
+
+                // Dibujar nuevas curvas si hay política
+                if (policy) {
+                    const eq1 = findIntersection(newParams.isIntercept || isIntercept, newParams.lmIntercept || lmIntercept);
+                    
+                    // Curvas nuevas (en color)
+                    drawCurve(IS, newParams.isIntercept || isIntercept, isSlope, '#ef4444', 'IS\'', eq1.i);
+                    drawCurve(LM, newParams.lmIntercept || lmIntercept, lmSlope, '#10b981', 'LM\'', eq1.i, true);
+                    drawEquilibrio(eq1.Y, eq1.i, '#1f2937', 'E1', normalizeX, normalizeY); // Llamada corregida
+                } else {
+                    // Si no hay política, dibujar las curvas iniciales en color
+                    drawCurve(IS, isIntercept, isSlope, '#ef4444', 'IS', eq0.i);
+                    drawCurve(LM, lmIntercept, lmSlope, '#10b981', 'LM', eq0.i, true);
+                    drawEquilibrio(eq0.Y, eq0.i, '#1f2937', 'E0', normalizeX, normalizeY); // Llamada corregida
+                }
+
+            } else if (model === 'OA-DA') {
+                // Parámetros para OA y DA
+                const daSlope = -0.6; // Pendiente de DA (negativa)
+                const oaSlope = 0.6; // Pendiente de OA (positiva)
+                let daIntercept = CANVAS_W - 150; // Intercepto inicial de DA (eje Y)
+                let oaIntercept = CANVAS_W / 2 + 50; // Intercepto inicial de OA (eje Y)
+                
+                // Simular el efecto de la política
+                if (policy === 'demanda-expansiva') {
+                    newParams.daIntercept = daIntercept + 50; // DA se desplaza a la derecha
+                    resultText = 'Política de Demanda Expansiva ($\\uparrow M$ o $\\uparrow G$): **DA a la derecha**. $\\uparrow Y$, $\\uparrow P$.';
+                } else if (policy === 'demanda-contractiva') {
+                    newParams.daIntercept = daIntercept - 50; // DA se desplaza a la izquierda
+                    resultText = 'Política de Demanda Contractiva ($\\downarrow M$ o $\\downarrow G$): **DA a la izquierda**. $\\downarrow Y$, $\\downarrow P$.';
+                } else if (policy === 'oferta-negativa') {
+                    newParams.oaIntercept = oaIntercept - 50; // OA se desplaza a la izquierda (Estanflación)
+                    resultText = 'Shock de Oferta Negativo (ej. $\\uparrow$ Petróleo): **OA a la izquierda**. $\\downarrow Y$, $\\uparrow P$. **Estanflación**.';
+                } else if (policy === 'oferta-positiva') {
+                    newParams.oaIntercept = oaIntercept + 50; // OA se desplaza a la derecha
+                    resultText = 'Shock de Oferta Positivo (ej. $\\uparrow$ Tecnología): **OA a la derecha**. $\\uparrow Y$, $\\downarrow P$.';
+                }
+
+                // Ecuaciones de las líneas (Y en función de P)
+                // Usamos la normalización para dibujar correctamente la pendiente
+                const DA = (P, intercept) => intercept - P;
+                const OA = (P, intercept) => P + intercept;
+
+                // Encontrar el equilibrio (DA = OA)
+                const findIntersection = (daI, oaI) => {
+                    // daI - P = P + oaI => daI - oaI = 2P => P = (daI - oaI) / 2
+                    const P_eq = (daI - oaI) / 2;
+                    const Y_eq = DA(P_eq, daI);
+                    return { P: P_eq, Y: y_eq };
+                };
+
+                // Equilibrio inicial
+                const eq0 = findIntersection(daIntercept, oaIntercept);
+
+                // Dibujar curvas iniciales (en gris)
+                drawCurve(DA, daIntercept, daSlope, '#b3b3b3', 'DA', eq0.P);
+                drawCurve(OA, oaIntercept, oaSlope, '#b3b3b3', 'OA', eq0.P, true);
+                drawEquilibrio(eq0.Y, eq0.P, '#b3b3b3', 'E0', normalizeX, normalizeY); // Llamada corregida
+
+                // Dibujar nuevas curvas si hay política
+                if (policy) {
+                    const eq1 = findIntersection(newParams.daIntercept || daIntercept, newParams.oaIntercept || oaIntercept);
+                    
+                    // Curvas nuevas (en color)
+                    drawCurve(DA, newParams.daIntercept || daIntercept, daSlope, '#ef4444', 'DA\'', eq1.P);
+                    drawCurve(OA, newParams.oaIntercept || oaIntercept, oaSlope, '#10b981', 'OA\'', eq1.P, true);
+                    drawEquilibrio(eq1.Y, eq1.P, '#1f2937', 'E1', normalizeX, normalizeY); // Llamada corregida
+                } else {
+                    // Si no hay política, dibujar las curvas iniciales en color
+                    drawCurve(DA, daIntercept, daSlope, '#ef4444', 'DA', eq0.P);
+                    drawCurve(OA, oaIntercept, oaSlope, '#10b981', 'OA', eq0.P, true);
+                    drawEquilibrio(eq0.Y, eq0.P, '#1f2937', 'E0', normalizeX, normalizeY); // Llamada corregida
+                }
+            }
+
+            // Actualizar texto de resultado
+            document.getElementById('resultado-texto').innerHTML = resultText;
+        }
+
+        // Función auxiliar para dibujar una curva (Línea)
+        function drawCurve(equation, intercept, slope, color, label, i_eq, inverse = false) {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            // Puntos de inicio y fin para que la curva ocupe la mayor parte del cuadrante
+            const startX = padding;
+            const endX = CANVAS_W - padding;
+            
+            // Función de mapeo (simulación) para que las curvas se vean bien
+            const mapY = (val) => CANVAS_H - padding - (val - padding) * (chartArea.h / (CANVAS_H - 2 * padding));
+            const mapX = (val) => padding + (val - padding) * (chartArea.w / (CANVAS_W - 2 * padding));
+
+            let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+
+            if (inverse) { // Curvas con pendiente positiva (LM, OA)
+                x1 = startX + 20;
+                y1 = mapY(CANVAS_H - intercept * 0.5);
+                x2 = endX - 20;
+                y2 = mapY(CANVAS_H - intercept * 1.5);
+                
+                // Ajuste visual para pendiente positiva
+                const factor = 1.2; 
+                ctx.moveTo(mapX(startX), mapY(startX * factor - intercept * 0.7));
+                ctx.lineTo(mapX(endX), mapY(endX * factor - intercept * 0.7));
+            } else { // Curvas con pendiente negativa (IS, DA)
+                x1 = startX + 20;
+                y1 = mapY(intercept * 0.5);
+                x2 = endX - 20;
+                y2 = mapY(intercept * 1.5);
+
+                // Ajuste visual para pendiente negativa
+                const factor = 0.6;
+                ctx.moveTo(mapX(startX), mapY(intercept * factor + CANVAS_W/2));
+                ctx.lineTo(mapX(endX), mapY(intercept * factor - CANVAS_W/4));
+            }
+            
+            ctx.stroke();
+
+            // Etiqueta de la curva
+            ctx.fillStyle = color;
+            ctx.font = '16px Inter Bold';
+            ctx.fillText(label, x2 - 20, y2 + 5);
+        }
+        
+        // Función auxiliar para dibujar el punto de equilibrio
+        function drawEquilibrio(Y, i, color, label, normalizeX, normalizeY) {
+            // Utilizamos coordenadas "físicas" del canvas para dibujar, no los valores teóricos
+            // Asumiendo que Y va de izquierda a derecha (X) y i/P va de arriba a abajo (Y)
+            const Y_norm = normalizeX(Y) * 0.9 + 50;
+            const i_norm = normalizeY(i) * 0.8 + 50;
+
+            // Punto de equilibrio
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(Y_norm, i_norm, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Etiqueta del punto
+            ctx.font = '14px Inter';
+            ctx.fillText(label, Y_norm + 8, i_norm + 5);
+            
+            // Líneas de equilibrio (proyecciones)
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            ctx.setLineDash([5, 5]);
+            
+            // Proyección a eje i/P
+            ctx.beginPath();
+            ctx.moveTo(chartArea.x, i_norm);
+            ctx.lineTo(Y_norm, i_norm);
+            ctx.stroke();
+            
+            // Proyección a eje Y
+            ctx.beginPath();
+            ctx.moveTo(Y_norm, chartArea.h + padding);
+            ctx.lineTo(Y_norm, i_norm);
+            ctx.stroke();
+
+            ctx.setLineDash([]); // Restablecer línea sólida
+        }
+        
+        // Configuración de controles
+        function setupGraphControls() {
+            const modelSelect = document.getElementById('modelo-select');
+            const politicaSelect = document.getElementById('politica-select');
+            const aplicarButton = document.getElementById('aplicar-politica');
+
+            // Función para actualizar las opciones de política
+            const updatePoliticaOptions = () => {
+                const selectedModel = modelSelect.value;
+                const options = graphOptions[selectedModel];
+                politicaSelect.innerHTML = options.map(opt => 
+                    `<option value="${opt.value}">${opt.text}</option>`
+                ).join('');
+                currentModel = selectedModel;
+                currentPolicy = null; // Resetear política al cambiar modelo
+                drawGraph(currentModel, null); // Redibujar el modelo base
+            };
+
+            modelSelect.onchange = updatePoliticaOptions;
+            
+            // Inicializar las opciones de política al cargar
+            updatePoliticaOptions();
+
+            // Manejador del botón Aplicar
+            aplicarButton.onclick = () => {
+                currentPolicy = politicaSelect.value;
+                drawGraph(currentModel, currentPolicy);
+            };
+        }
+
+    </script>
+</body>
+</html>
